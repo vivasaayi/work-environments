@@ -16,15 +16,11 @@ Validated on the Mac Studio on 2026-11-12.
 - Skill frontmatter, Python syntax, shell syntax, central links and unique stable
   port reservations passed validation.
 
-Runtime evidence is in `/private/tmp/org-environment-validation-final.log`.
-The disposable fixture is retained at
-`/var/folders/0z/w3y6h7fx77jf8kbq2l40gj2c0000gn/T/org-environment-check-9oiv29jp`.
-The runtime check used the already available `postgres:14-alpine` image. The
-reference template defaults to PostgreSQL 17 and allows a product-specific image.
+The runtime check used `postgres:14-alpine`. The reference template defaults
+to PostgreSQL 17 and allows a product-specific image.
 
-These checks validate the shared launcher and reference adapter. Existing product
-adapters are marked pending in `projects.json`. Production-host deployment and
-cross-platform release builds remain product-specific adoption work.
+The reference test now checks all three stable configurations. Product-specific
+adoption and live deployments are tracked separately in the product runbook.
 
 The discovery installer passed `python3 tests/verify-install.py`, including
 existing global overrides, preserved product guidance, repeat installation,

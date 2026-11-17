@@ -74,7 +74,7 @@ def main():
 
 For projects under `{work}`, and projects explicitly using this shared contract,
 read `{ROOT / 'environments.md'}` when creating a project or changing worktree
-setup, full-stack tests, database lifecycle, staging, or production deployment.
+setup, full-stack tests, database lifecycle, integration, staging, or production deployment.
 Use the `product-environments` skill at `{destination / 'SKILL.md'}` for that work.
 The shared checkout is `{ROOT}`. Product repositories own their runtime adapters.
 When creating a new product here, add a repository instruction reference with

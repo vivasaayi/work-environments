@@ -1,10 +1,95 @@
 {
   "version": 1,
   "reservations": [
-    {"id": "agbot", "repositories": ["agbot"], "default_branch": "main", "staging_port": 20080, "production_port": 30080, "adoption": "pending", "database": "Geo Hub SQLite; mission planner PostgreSQL"},
-    {"id": "mayyam", "repositories": ["mayyam", "mayyam-e2e"], "default_branch": "main", "staging_port": 20180, "production_port": 30180, "adoption": "pending", "database": "PostgreSQL and additional service dependencies"},
-    {"id": "aruvi-studio", "repositories": ["AruviStudio"], "default_branch": "main", "staging_port": 20280, "production_port": 30280, "adoption": "pending", "database": "inspect product adapter"},
-    {"id": "32-bit-micro-processor", "repositories": ["32-bit-micro-processor"], "default_branch": "main", "staging_port": 20380, "production_port": 30380, "adoption": "pending", "database": "inspect product adapter"},
-    {"id": "aruvi-model-host", "repositories": ["aruvi-model-host"], "default_branch": "main", "staging_port": 20680, "production_port": 30680, "adoption": "in-progress", "database": "SQLite registry and environment-owned model artifact storage"}
+    {
+      "id": "agbot",
+      "repositories": [
+        "agbot"
+      ],
+      "default_branch": "main",
+      "staging_port": 20080,
+      "production_port": 30080,
+      "adoption": "pending",
+      "database": "Geo Hub SQLite; mission planner PostgreSQL"
+    },
+    {
+      "id": "mayyam",
+      "repositories": [
+        "mayyam",
+        "mayyam-e2e"
+      ],
+      "default_branch": "main",
+      "staging_port": 20180,
+      "production_port": 30180,
+      "adoption": "pending",
+      "database": "PostgreSQL and additional service dependencies"
+    },
+    {
+      "id": "aruvi-studio",
+      "repositories": [
+        "AruviStudio"
+      ],
+      "default_branch": "main",
+      "staging_port": 20280,
+      "production_port": 30280,
+      "adoption": "pending",
+      "database": "inspect product adapter"
+    },
+    {
+      "id": "32-bit-micro-processor",
+      "repositories": [
+        "32-bit-micro-processor"
+      ],
+      "default_branch": "main",
+      "staging_port": 20380,
+      "production_port": 30380,
+      "adoption": "pending",
+      "database": "inspect product adapter"
+    },
+    {
+      "id": "tamilsteam",
+      "repositories": [
+        "tamilsteam"
+      ],
+      "default_branch": "main",
+      "staging_port": 20580,
+      "production_port": 30580,
+      "adoption": "in-progress",
+      "database": "PostgreSQL"
+    },
+    {
+      "id": "olai",
+      "repositories": [
+        "Olai"
+      ],
+      "default_branch": "main",
+      "staging_port": 20480,
+      "production_port": 30480,
+      "adoption": "in-progress",
+      "database": "SQLite with project-scoped persistent volume"
+    },
+    {
+      "id": "aruvi-model-host",
+      "repositories": [
+        "aruvi-model-host"
+      ],
+      "default_branch": "main",
+      "staging_port": 21680,
+      "production_port": 30680,
+      "adoption": "in-progress",
+      "database": "SQLite registry and environment-owned model artifact storage",
+      "integration_port": 20680
+    },
+    {
+      "id": "tamilsteam-chat",
+      "repositories": [
+        "tamilsteam-chat"
+      ],
+      "default_branch": "main",
+      "staging_port": 20780,
+      "production_port": 30780,
+      "adoption": "in-progress",
+      "database": "none"
+    }
   ]
 }

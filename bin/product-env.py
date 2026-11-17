@@ -18,7 +18,7 @@ def git(root, *args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--repo", default=os.getcwd())
-    parser.add_argument("environment", choices=["worktree", "staging", "production"])
+    parser.add_argument("environment", choices=["worktree", "integration", "staging", "production"])
     parser.add_argument(
         "action",
         choices=[
@@ -48,7 +48,7 @@ def main():
     if registry.exists():
         reservations = json.loads(registry.read_text())["reservations"]
         for reservation in reservations:
-            for target in ["staging", "production"]:
+            for target in ["integration", "staging", "production"]:
                 port = config.get(f"{target}_port")
                 reserved = reservation.get(f"{target}_port")
                 if port is not None and reserved is not None:
@@ -66,6 +66,10 @@ def main():
         else ""
     )
     project = f"{product}-{profile}{suffix}"
+    if profile != "worktree" and config.get(f"{profile}_project"):
+        project = config[f"{profile}_project"]
+        if not re.fullmatch(r"[a-z][a-z0-9-]{0,62}", project):
+            raise ValueError("project identity must use lowercase letters, digits and dashes")
     state_root = (
         Path(
             os.environ.get(
@@ -82,7 +86,7 @@ def main():
         raise ValueError(f"missing product adapter {compose_file}")
     if args.action == "destroy" and profile != "worktree":
         raise ValueError(
-            "destroy is for worktree data; manage persistent staging/production data explicitly"
+            "destroy is for worktree data; manage persistent integration/staging/production data explicitly"
         )
     if args.action == "build" and profile != "worktree":
         branch = config["default_branch"]
@@ -190,7 +194,7 @@ def main():
                 )
             if profile != "worktree" and service.get("build"):
                 raise ValueError(
-                    "staging and production Compose must consume built images"
+                    "stable Compose environments must consume built images"
                 )
             if profile == "worktree":
                 for port in service.get("ports", []):

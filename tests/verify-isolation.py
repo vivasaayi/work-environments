@@ -21,9 +21,12 @@ env = {
 
 
 def run(command, **kwargs):
-    return subprocess.check_output(
-        command, text=True, env=env, stderr=subprocess.STDOUT, **kwargs
-    ).strip()
+    try:
+        return subprocess.check_output(
+            command, text=True, env=env, stderr=subprocess.STDOUT, **kwargs
+        ).strip()
+    except subprocess.CalledProcessError as error:
+        raise RuntimeError(error.output.strip()) from error
 
 
 run(["git", "init", "-b", "main", str(a)])
@@ -141,7 +144,7 @@ try:
         "Destroying one worktree left the other healthy and removed only owned volumes",
         flush=True,
     )
-    for profile in ["staging", "production"]:
+    for profile in ["integration", "staging", "production"]:
         summary = json.loads(
             helper(a, "config", "--image", "nginx:1.27-alpine", profile=profile)
         )

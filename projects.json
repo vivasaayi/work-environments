@@ -98,6 +98,7 @@
       ],
       "default_branch": "main",
       "integration_port": 20880,
+      "staging_port": 9781,
       "adoption": "in-progress",
       "database": "Mac integration uses a private persistent PostgreSQL cluster"
     }

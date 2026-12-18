@@ -90,6 +90,16 @@
       "production_port": 30780,
       "adoption": "in-progress",
       "database": "none"
+    },
+    {
+      "id": "market-analyzer",
+      "repositories": [
+        "market-analyzer"
+      ],
+      "default_branch": "main",
+      "integration_port": 20880,
+      "adoption": "in-progress",
+      "database": "Mac integration uses a private persistent PostgreSQL cluster"
     }
   ]
 }

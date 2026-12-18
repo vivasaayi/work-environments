@@ -81,6 +81,20 @@ def main():
         .resolve()
     )
     state = state_root / project
+    # Native adapters share reservations and identities with Compose projects.
+    # Keep execution in the product repo so planning never runs checkout code.
+    if profile in config.get("native_profiles", []):
+        if args.action != "plan":
+            raise ValueError("use the product's scripts/env for native lifecycle actions")
+        print(json.dumps({
+            "product": product,
+            "environment": profile,
+            "project": project,
+            "source": str(root),
+            "state": str(state),
+            "port": 0 if profile == "worktree" else int(config[f"{profile}_port"]),
+        }, indent=2))
+        return
     compose_file = root / f"deploy/compose.{profile}.yaml"
     if not compose_file.is_file():
         raise ValueError(f"missing product adapter {compose_file}")
